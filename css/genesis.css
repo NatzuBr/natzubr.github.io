@@ -1,0 +1,87 @@
+/* =================================================================
+   GENESIS — rosto vivo no card do Projeto Gênesis
+   A arte e o encaixe do rosto seguem a página original da Genesis.
+   ================================================================= */
+
+/* Cor de destaque conforme a emoção (mesmas cores da original) */
+.genesis                       { --gx-c: var(--c-cyan); }
+.genesis[data-emo="simpatica"] { --gx-c: #78ebff; }
+.genesis[data-emo="curiosa"]   { --gx-c: #78e6ff; }
+.genesis[data-emo="irritada"]  { --gx-c: #ff3250; }
+.genesis[data-emo="triste"]    { --gx-c: #826eff; }
+.genesis[data-emo="divertida"] { --gx-c: #8cffe1; }
+.genesis[data-emo="surpresa"]  { --gx-c: #eaf9ff; }
+.genesis[data-emo="curtindo"]  { --gx-c: #ffcf4a; }
+.genesis[data-emo="serena"]    { --gx-c: #7ab8ff; }
+.genesis[data-emo="pensativa"] { --gx-c: #b9c6ff; }
+
+.genesis__visual { width: 280px; }
+.genesis__ring { pointer-events: none; border-top-color: var(--gx-c); border-bottom-color: var(--gx-c); transition: border-color .5s; }
+.genesis__ring--2 { inset: 10px; }
+
+/* Palco do rosto: imagem original + canvas com olhos, sobrancelhas e boca */
+.gx-stage {
+  position: absolute; inset: -12px;
+  z-index: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.gx-stage::before { /* brilho atrás da cabeça, na cor da emoção */
+  content: ""; position: absolute; inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gx-c) 32%, transparent), transparent);
+  filter: blur(18px);
+  transition: background .5s;
+  pointer-events: none;
+}
+.gx-face {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  user-select: none; -webkit-user-drag: none; pointer-events: none;
+  /* mesma máscara da página original */
+  -webkit-mask-image: radial-gradient(ellipse 36% 52% at 49.4% 48%, #000 66%, transparent 100%);
+          mask-image: radial-gradient(ellipse 36% 52% at 49.4% 48%, #000 66%, transparent 100%);
+  will-change: transform;
+}
+.gx-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Etiqueta com a emoção atual */
+.genesis__state {
+  position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  font-size: .68rem; letter-spacing: .16em; white-space: nowrap;
+  color: var(--c-text-3);
+}
+.genesis__state span { color: var(--gx-c); transition: color .5s; }
+.genesis__state i { width: 6px; height: 6px; border-radius: 50%; background: var(--gx-c); box-shadow: 0 0 8px var(--gx-c); }
+
+/* "z" quando ela cochila */
+.genesis__zz {
+  position: absolute; right: 24%; top: 10%; z-index: 2;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.5rem;
+  color: var(--c-cyan); text-shadow: 0 0 12px var(--c-cyan);
+  animation: gxZ 2.4s ease-in-out infinite; pointer-events: none;
+}
+.genesis__zz[hidden] { display: none; }
+
+/* Modo deus (código Konami) */
+.gx-god .bg__circuit .trace--pulse path { stroke: #ffc446; }
+.gx-god .bg__circuit--live { animation-duration: 1.2s; }
+.gx-god .bg__glow--1 { background: radial-gradient(closest-side, rgba(255, 176, 32, .3), transparent); }
+
+@keyframes gxZ {
+  0%   { opacity: 0; transform: translate(0, 8px) scale(.7); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -18px) scale(1.15); }
+}
+
+@media (max-width: 980px) {
+  .genesis__visual { margin-bottom: 26px; }
+}
+@media (max-width: 760px) {
+  .genesis__visual { width: 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genesis__zz { animation: none; }
+}
